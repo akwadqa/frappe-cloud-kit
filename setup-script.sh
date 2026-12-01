@@ -4,14 +4,6 @@
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 
-# ===== CONFIG: fill these in. Environment variables with the same names override them. =====
-# (Cloud setup scripts can't read the environment's saved variables, so set the values here.)
-FRAPPE_BENCH_DIR="${FRAPPE_BENCH_DIR:-}"                # e.g. /home/user/frappe-bench
-FRAPPE_SITE="${FRAPPE_SITE:-}"                          # e.g. myproject.localhost
-FRAPPE_DB_ROOT_PASSWORD="${FRAPPE_DB_ROOT_PASSWORD:-}"  # MariaDB root password
-FRAPPE_ADMIN_PASSWORD="${FRAPPE_ADMIN_PASSWORD:-}"      # site Administrator password
-# ===========================================================================================
-
 missing=""
 for v in FRAPPE_BENCH_DIR FRAPPE_SITE FRAPPE_DB_ROOT_PASSWORD FRAPPE_ADMIN_PASSWORD; do
   [ -n "${!v}" ] || missing="$missing $v"
